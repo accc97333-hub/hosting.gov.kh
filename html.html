@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Hosting - Website & Telegram Bot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-premium: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.1), transparent 50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-lg {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #eab308;
+            transform: translateY(-2px);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .feature-card p {
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            padding: 100px 0;
+        }
+
+        .panel-container {
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+
+        .tab-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 12px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: var(--gray);
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        /* Resources List */
+        .resources-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .resource-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .resource-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .resource-status {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-header {
+                flex-direction: column;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    PremiumHost
+                </div>
+                <div class="nav-links">
+                    <a href="#home"><i class="fas fa-home"></i> ទំព័រដើម</a>
+                    <a href="#features"><i class="fas fa-star"></i> លក្ខណៈពិសេស</a>
+                    <a href="#hosting"><i class="fas fa-globe"></i> Hosting</a>
+                    <a href="#bots"><i class="fas fa-robot"></i> Telegram Bot</a>
+                    <a href="#pricing"><i class="fas fa-tag"></i> តម្លៃ</a>
+                </div>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline"><i class="fas fa-sign-in"></i> ចូល</a>
+                    <a href="#" class="btn btn-primary"><i class="fas fa-user-plus"></i> ចុះឈ្មោះ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-crown"></i>
+                    PREMIUM HOSTING SOLUTION
+                </div>
+                <h1>ដំណោះស្រាយ Hosting<br>ទំនើបសម្រាប់អ្នក</h1>
+                <p>ផ្តល់នូវសេវាកម្ម Hosting ល្បឿនលឿន ស្ថេរភាពខ្ពស់ និង Telegram Bot នៅលើ platform តែមួយ</p>
+                <div class="hero-buttons">
+                    <a href="#hosting" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i>
+                        ចាប់ផ្តើមឥឡូវ
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-info-circle"></i>
+                        ស្វែងយល់បន្ថែម
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-item glass">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="stat-item glass">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Websites Hosted</div>
+                </div>
+                <div class="stat-item glass">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+                <div class="stat-item glass">
+                    <div class="stat-number">50ms</div>
+                    <div class="stat-label">Average Response</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>លក្ខណៈពិសេសពិសេស</h2>
+                <p>ទទួលបាននូវបទពិសោធន៍ Hosting ដ៏ល្អបំផុតជាមួយនឹងមុខងារទំនើបៗ</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>ល្បឿនលឿន</h3>
+                    <p>SSD storage ល្បឿនលឿន និង CDN integration សម្រាប់គេហទំព័រដែលផ្ទុកយ៉ាងរហ័ស</p>
+                </div>
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>សុវត្ថិភាព</h3>
+                    <p>DDoS protection, SSL certificates និង automated backups សម្រាប់សុវត្ថិភាពអតិបរមា</p>
+                </div>
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Telegram Bot</h3>
+                    <p>បង្កើត និងគ្រប់គ្រង Telegram Bot បានយ៉ាងងាយស្រួលនៅលើ platform ដូចគ្នា</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Control Panel -->
+    <section id="hosting" class="control-panel">
+        <div class="container">
+            <div class="section-title">
+                <h2>កន្លែងគ្រប់គ្រង Hosting</h2>
+                <p>គ្រប់គ្រងគេហទំព័រ និង Telegram Bot របស់អ្នកពីកន្លែងតែមួយ</p>
+            </div>
+
+            <div class="panel-container glass">
+                <!-- Tab Header -->
+                <div class="tab-header">
+                    <button class="tab-btn active" onclick="openTab('website-tab')">
+                        <i class="fas fa-globe"></i>
+                        គេហទំព័រ
+                    </button>
+                    <button class="tab-btn" onclick="openTab('bot-tab')">
+                        <i class="fas fa-robot"></i>
+                        Telegram Bot
+                    </button>
+                    <button class="tab-btn" onclick="openTab('database-tab')">
+                        <i class="fas fa-database"></i>
+                        Database
+                    </button>
+                    <button class="tab-btn" onclick="openTab('analytics-tab')">
+                        <i class="fas fa-chart-bar"></i>
+                        ស្ថិតិ
+                    </button>
+                </div>
+
+                <!-- Website Tab -->
+                <div id="website-tab" class="tab-content active">
+                    <h3 style="margin-bottom: 2rem;"><i class="fas fa-plus"></i> បង្កើតគេហទំព័រใหม่</h3>
+                    
+                    <form id="website-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">ឈ្មោះគេហទំព័រ</label>
+                                <input type="text" class="form-control" placeholder="បញ្ចូលឈ្មោះគេហទំព័រ..." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ដែន</label>
+                                <input type="text" class="form-control" placeholder="yourdomain.kh" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ប្រភេទគេហទំព័រ</label>
+                            <select class="form-control">
+                                <option value="html">HTML Static</option>
+                                <option value="php">PHP + MySQL</option>
+                                <option value="node">Node.js</option>
+                                <option value="python">Python</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Upload Files</label>
+                            <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h4>ចុចដើម្បី Upload Files</h4>
+                                <p>អនុញ្ញាតឲ្យផ្ទុកឯកសារ ZIP ឬឯកសារតែមួយ</p>
+                                <input type="file" id="file-input" hidden accept=".zip,.html,.php,.js,.css">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket"></i>
+                            បង្កើតគេហទំព័រ
+                        </button>
+                    </form>
+
+                    <!-- Websites List -->
+                    <div class="resources-grid" style="margin-top: 3rem;">
+                        <div class="resource-item">
+                            <div class="resource-info">
+                                <h4>mybusiness.kh</h4>
+                                <p><i class="fas fa-link"></i> https://mybusiness.kh</p>
+                            </div>
+                            <div class="resource-meta">
+                                <span class="resource-status status-active">សកម្ម</span>
+                                <div class="resource-actions">
+                                    <button class="btn-icon" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Restart">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                    <button class="btn-icon" title="Delete" style="background: rgba(239, 68, 68, 0.2);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bot Tab -->
+                <div id="bot-tab" class="tab-content">
+                    <h3 style="margin-bottom: 2rem;"><i class="fas fa-robot"></i> បង្កើត Telegram Bot</h3>
+                    
+                    <form id="bot-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Bot Token</label>
+                                <input type="text" class="form-control" placeholder="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11" required>
+                                <small style="color: var(--gray); margin-top: 0.5rem; display: block;">
+                                    <i class="fas fa-info-circle"></i> ទទួលបាន token ពី @BotFather នៅលើ Telegram
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ឈ្មោះ Bot</label>
+                                <input type="text" class="form-control" placeholder="My Awesome Bot" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ការពិពណ៌នា</label>
+                            <textarea class="form-control" rows="3" placeholder="ពិពណ៌នាเกี่ยวกับ bot របស់អ្នក..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Commands</label>
+                            <textarea class="form-control" rows="4" placeholder="/start - ចាប់ផ្តើម bot
+/help - ទាញយកជំនួយ
+/info - ព័ត៌មាន about"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-robot"></i>
+                            បង្កើត Telegram Bot
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Other tabs would go here -->
+                <div id="database-tab" class="tab-content">
+                    <h3>Database Management</h3>
+                    <p>គ្រប់គ្រង database របស់អ្នកពីទីនេះ</p>
+                </div>
+
+                <div id="analytics-tab" class="tab-content">
+                    <h3>Website Analytics</h3>
+                    <p>មើលស្ថិតិ និងទិន្នន័យ about គេហទំព័ររបស់អ្នក</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PremiumHost</h3>
+                    <p>ដំណោះស្រាយ Hosting ដែលគួរអោយទុកចិត្តសម្រាប់អ្នក</p>
+                </div>
+                <div class="footer-column">
+                    <h3>សេវាកម្ម</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Hosting</a></li>
+                        <li><a href="#">Telegram Bot</a></li>
+                        <li><a href="#">Cloud Storage</a></li>
+                        <li><a href="#">SSL Certificates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>ជំនួយ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">ចំណុចពិសេស</a></li>
+                        <li><a href="#">ឯកសារ</a></li>
+                        <li><a href="#">គន្លឹះ</a></li>
+                        <li><a href="#">ទំនាក់ទំនង</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PremiumHost. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function openTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Form Handling
+        document.getElementById('website-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const siteName = this.querySelector('input[type="text"]').value;
+            
+            // Show success message
+            showNotification(`✅ គេហទំព័រ "${siteName}" ត្រូវបានបង្កើតដោយជោគជ័យ!`, 'success');
+            this.reset();
+        });
+
+        document.getElementById('bot-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const botName = this.querySelectorAll('input[type="text"]')[1].value;
+            
+            // Show success message
+            showNotification(`✅ Telegram Bot "${botName}" ត្រូវបានបង្កើតដោយជោគជ័យ!`, 'success');
+            this.reset();
+        });
+
+        // File Upload Handling
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                showNotification(`📁 ឯកសារ "${file.name}" ត្រូវបានជ្រើសរើស (${(file.size / 1024 / 1024).toFixed(2)} MB)`, 'info');
+            }
+        });
+
+        // Notification System
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : 'var(--primary)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'info'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add keyframes for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
